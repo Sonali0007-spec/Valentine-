@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  color: white;
+  background: url('us.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+.overlay {
+  background: rgba(0,0,0,0.55);
+  min-height: 100vh;
+  padding: 30px;
+}
+
+h1 {
+  font-size: 36px;
+  margin-top: 40px;
+}
+
+p {
+  font-size: 24px;
+}
+
+button {
+  font-size: 22px;
+  padding: 12px 24px;
+  margin: 15px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+#yesBtn { background: #ff4d6d; color: white; }
+#noBtn { background: #555; color: white; position: absolute; }
+
+.hidden { display: none; }
+
+.heart {
+  position: fixed;
+  color: pink;
+  font-size: 30px;
+  animation: float 3s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-200px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+  <h1 id="title">Hi Pranav 💖</h1>
+  <p id="text">Tap start… I have something special for you</p>
+
+  <button onclick="startLove()">Start 💕</button>
+
+  <div id="question" class="hidden">
+    <p id="countdown"></p>
+    <h1>Will you be my Valentine? 💘</h1>
+    <button id="yesBtn" onclick="yesClicked()">YES 😍</button>
+    <button id="noBtn" onmouseover="moveNo()">NO 🙈</button>
+  </div>
+
+  <div id="gifts" class="hidden">
+    <h1>Choose your gift 🎁</h1>
+    <button onclick="gift('Romantic Dinner 🍷')">Romantic Dinner 🍷</button><br>
+    <button onclick="gift('Quality Time 💑')">Quality Time 💑</button><br>
+    <button onclick="gift('Unlimited Hugs 🤗')">Unlimited Hugs 🤗</button><br>
+    <button onclick="gift('Big Gift 🎁')">Big Gift 🎁</button>
+  </div>
+
+  <div id="final" class="hidden">
+    <h1 style="font-size:42px;">I LOVE YOU PRANAV 💖</h1>
+    <p>Forever & Always ❤️</p>
+  </div>
+</div>
+
+<audio id="bgMusic" loop></audio>
+
+<script>
+let musicStarted = false;
+
+function startLove() {
+  const music = document.getElementById("bgMusic");
+  if (!musicStarted) {
+    music.src = "love.mp3";
+    music.play().catch(() => alert("Tap again to start music 🎶"));
+    musicStarted = true;
+  }
+  startCountdown();
+}
+
+function startCountdown() {
+  let n = 7;
+  document.getElementById("question").classList.remove("hidden");
+  const cd = document.getElementById("countdown");
+  const interval = setInterval(() => {
+    cd.innerText = n > 0 ? n : "";
+    n--;
+    if (n < 0) clearInterval(interval);
+  }, 700);
+}
+
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  btn.style.left = Math.random() * 80 + "%";
+  btn.style.top = Math.random() * 80 + "%";
+}
+
+function yesClicked() {
+  document.getElementById("question").classList.add("hidden");
+  document.getElementById("gifts").classList.remove("hidden");
+  hearts();
+}
+
+function gift(choice) {
+  alert("You chose: " + choice + " 💝");
+  document.getElementById("gifts").classList.add("hidden");
+  document.getElementById("final").classList.remove("hidden");
+  hearts();
+}
+
+function hearts() {
+  for (let i = 0; i < 20; i++) {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerText = "❤️";
+    h.style.left = Math.random() * 100 + "%";
+    h.style.top = "100%";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 3000);
+  }
+}
+</script>
+
+</body>
+</html>
